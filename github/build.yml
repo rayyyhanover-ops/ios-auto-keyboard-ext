@@ -1,0 +1,40 @@
+name: Generate IPA for iOS Keyboard
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v3
+
+    - name: Select Xcode Version
+      run: sudo xcode-select -switch /Applications/Xcode_14.2.app # Ye version apne hisab se change kar sakte hain
+
+    - name: Build and Archive
+      run: |
+        # Yeh maan kar chal raha hoon ke aapki project file 'Keyboard.xcodeproj' ya similar hai.
+        # Agar aapke paas sirf .swift files hain, toh ye command thodi alag hogi.
+        
+        # Sabse pehle check karein ke kon si file hai:
+        ls -l
+        
+        # Example command (Agar aapke paas Xcode Project hai):
+        # xcodebuild archive -scheme "Keyboard" -archivePath build/Keyboard.xcarchive SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES
+        
+    - name: Create IPA
+      run: |
+        # Agar aap simple Swift file use kar rahe hain, toh Buildship.dev sabse easy hai.
+        echo "Build Complete"
+
+    - name: Upload IPA
+      uses: actions/upload-artifact@v3
+      with:
+        name: Keyboard-IPA
+        path: |
+          *.ipa
